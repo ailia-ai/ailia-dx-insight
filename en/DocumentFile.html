@@ -123,7 +123,20 @@
             
         </li>
     
-        <li class="chapter " data-level="1.4" data-path="v1_5_1update.html">
+        <li class="chapter " data-level="1.4" data-path="v1_5_2update.html">
+            
+                <a href="v1_5_2update.html">
+            
+                    
+                    <img src='img_icons/newspaper.png'>v1.5.2 release note
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5" data-path="v1_5_1update.html">
             
                 <a href="v1_5_1update.html">
             
@@ -136,7 +149,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.5" data-path="v1_5update.html">
+        <li class="chapter " data-level="1.6" data-path="v1_5update.html">
             
                 <a href="v1_5update.html">
             
@@ -149,7 +162,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6" data-path="v1_4update.html">
+        <li class="chapter " data-level="1.7" data-path="v1_4update.html">
             
                 <a href="v1_4update.html">
             
@@ -162,7 +175,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.7" data-path="v1_3update.html">
+        <li class="chapter " data-level="1.8" data-path="v1_3update.html">
             
                 <a href="v1_3update.html">
             
@@ -175,7 +188,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.8" data-path="v1_2update.html">
+        <li class="chapter " data-level="1.9" data-path="v1_2update.html">
             
                 <a href="v1_2update.html">
             
@@ -188,7 +201,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.9" data-path="v1_1update.html">
+        <li class="chapter " data-level="1.10" data-path="v1_1update.html">
             
                 <a href="v1_1update.html">
             
@@ -960,6 +973,21 @@ At this time, confirm that the display on the left side of the chat box is &quot
 <img src="img/UseAI_08_15.png" alt="useai_08_15.png"><br></p>
 </li>
 </ol>
+<h2 id="running-questions-from-a-csv-file">Running Questions from a CSV File</h2>
+<p>You can run the questions in a CSV file one after another and write the answers to another CSV file. This is useful for checking answer accuracy with test data. It is available in RAG and Agent Mode.</p>
+<ol>
+<li>Prepare a CSV file with your questions in the first column and save it in UTF-8. If the first cell is &quot;question&quot;, the first row is treated as a header.<br></li>
+<li>For RAG, specify the files or folder you want to ask about. For Agent Mode, drop the target folder onto the query bar.<br></li>
+<li>Right-click the query bar, select &quot;Run questions from CSV...&quot;, and choose the CSV file.<br></li>
+<li>The questions are run one at a time, and a CSV file with the answers is created in the same folder as the question CSV.<br></li>
+</ol>
+<p>The answer CSV adds the following columns after the original ones:</p>
+<ul>
+<li><code>answer</code>: The answer</li>
+<li><code>references</code>: The referenced files</li>
+<li><code>elapsed_sec</code>: The time taken, in seconds</li>
+</ul>
+<p>Each question is run independently, without carrying over earlier questions. If you stop partway through, the answers up to that point remain in the CSV.</p>
 <h2 id="rag">RAG</h2>
 <p>ailia DX Insight uses Retrieval-Augmented Generation (RAG) to make response rationale clear and suppress the generation of factitious information.<br>
 For more details about RAG, please refer <a href="RAG.html">here</a>.</p>
@@ -1009,7 +1037,7 @@ For more details about RAG, please refer <a href="RAG.html">here</a>.</p>
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"<img src='img_icons/forum.png'>Ask Questions About Document Files","level":"3.1.3","depth":2,"next":{"title":"<img src='img_icons/photo_auto_merge.png'>Ask Questions About Image Files","level":"3.1.4","depth":2,"path":"AskAboutImage.md","ref":"AskAboutImage.md","articles":[]},"previous":{"title":"<img src='img_icons/robot.png'>Using the AI Agent","level":"3.1.2","depth":2,"path":"AgentMode.md","ref":"AgentMode.md","articles":[]},"dir":"ltr"},"config":{"plugins":["back-to-top-button","hide-published-with","custom-favicon"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"hide-published-with":{},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"favicon":"img/favicon.ico","back-to-top-button":{},"custom-favicon":{},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"ailia DX Insight","language":"en","gitbook":"*"},"file":{"path":"DocumentFile.md","mtime":"2026-07-23T01:32:01.544Z","type":"markdown"},"gitbook":{"version":"5.1.4","time":"2026-10-29T23:01:16.290Z"},"basePath":".","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"<img src='img_icons/forum.png'>Ask Questions About Document Files","level":"3.1.3","depth":2,"next":{"title":"<img src='img_icons/photo_auto_merge.png'>Ask Questions About Image Files","level":"3.1.4","depth":2,"path":"AskAboutImage.md","ref":"AskAboutImage.md","articles":[]},"previous":{"title":"<img src='img_icons/robot.png'>Using the AI Agent","level":"3.1.2","depth":2,"path":"AgentMode.md","ref":"AgentMode.md","articles":[]},"dir":"ltr"},"config":{"plugins":["back-to-top-button","hide-published-with","custom-favicon"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"hide-published-with":{},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"favicon":"img/favicon.ico","back-to-top-button":{},"custom-favicon":{},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"ailia DX Insight","language":"en","gitbook":"*"},"file":{"path":"DocumentFile.md","mtime":"2026-12-23T06:16:51.347Z","type":"markdown"},"gitbook":{"version":"5.1.4","time":"2026-12-23T06:38:27.001Z"},"basePath":".","book":{"language":""}});
         });
     </script>
 </div>
