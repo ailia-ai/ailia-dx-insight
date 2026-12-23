@@ -123,7 +123,20 @@
             
         </li>
     
-        <li class="chapter " data-level="1.4" data-path="v1_5_1update.html">
+        <li class="chapter " data-level="1.4" data-path="v1_5_2update.html">
+            
+                <a href="v1_5_2update.html">
+            
+                    
+                    <img src='img_icons/newspaper.png'>v1.5.2リリースノート
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5" data-path="v1_5_1update.html">
             
                 <a href="v1_5_1update.html">
             
@@ -136,7 +149,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.5" data-path="v1_5update.html">
+        <li class="chapter " data-level="1.6" data-path="v1_5update.html">
             
                 <a href="v1_5update.html">
             
@@ -149,7 +162,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6" data-path="v1_4update.html">
+        <li class="chapter " data-level="1.7" data-path="v1_4update.html">
             
                 <a href="v1_4update.html">
             
@@ -162,7 +175,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.7" data-path="v1_3update.html">
+        <li class="chapter " data-level="1.8" data-path="v1_3update.html">
             
                 <a href="v1_3update.html">
             
@@ -175,7 +188,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.8" data-path="v1_2update.html">
+        <li class="chapter " data-level="1.9" data-path="v1_2update.html">
             
                 <a href="v1_2update.html">
             
@@ -188,7 +201,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.9" data-path="v1_1update.html">
+        <li class="chapter " data-level="1.10" data-path="v1_1update.html">
             
                 <a href="v1_1update.html">
             
@@ -939,6 +952,76 @@ Azure、OpenRouter、Gemma4以外のローカルLLMでは使用できません�
 <li>ツールの実行前に確認したい場合は、「実行毎に確認ダイアログを表示」にチェックを入れます。</li>
 <li>「保存」をクリックします。保存するとサーバに接続します。ツールの有効・無効は、接続後に編集画面で設定できます。</li>
 </ol>
+<h2 id="mcpサーバをコマンド起動で追加する">MCPサーバをコマンド起動で追加する</h2>
+<p>ailia DX Insight 1.5.2以降では、URLで接続するStreamable HTTPに加えて、PC上のMCPサーバをコマンドで起動して接続できます（stdio接続）。コマンドで起動する形式で配布されているMCPサーバを、そのまま利用できます。</p>
+<p>ここでは、指定したフォルダ内のファイルを読み取るMCPサーバ「Filesystem」を例に説明します。この例を試すには、<a href="https://nodejs.org/" target="_blank">Node.js</a>（バージョン24以降）のインストールが必要です。</p>
+<ol>
+<li>設定画面の「エージェント」項目を開き、「MCPサーバ」の追加ボタンをクリックします。</li>
+<li>「接続方式」で「コマンド起動 (stdio)」を選択します。</li>
+<li><p>以下の例を入力します。</p>
+<ul>
+<li>サーバ名：filesystem</li>
+<li>コマンド：<code>npx</code></li>
+<li><p>引数：1行に1個ずつ入力します。最後の行は、読み取りを許可するフォルダのパスに置き換えてください。</p>
+<pre><code>-y
+@modelcontextprotocol/server-filesystem
+--read-only
+C:\Users\username\Documents
+</code></pre></li>
+<li><p>環境変数、作業ディレクトリ：この例では入力不要です。</p>
+</li>
+</ul>
+</li>
+<li>ツールの実行前に確認したい場合は、「実行毎に確認ダイアログを表示」にチェックを入れます。</li>
+<li>「保存」をクリックします。保存するとサーバを起動して接続し、サーバ一覧に「接続済み」とツールの数が表示されます。</li>
+<li>クエリバーのモードを「エージェント」に変更し、「filesystemのツールを使って、C:\Users\username\Documentsにあるファイルの一覧を表示して」のように質問します。</li>
+</ol>
+<p>コマンドで起動したMCPサーバは、PC上でプログラムとして動作します。提供元を信頼できるMCPサーバだけを追加してください。</p>
+<h3 id="入力項目">入力項目</h3>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>コマンド</td>
+<td>MCPサーバを起動する実行ファイルです。引数は含めずに入力します。例：<code>npx</code>、<code>C:\mcp-server\.venv\Scripts\python.exe</code></td>
+</tr>
+<tr>
+<td>引数</td>
+<td>コマンドに渡す引数です。1行に1個ずつ入力します。</td>
+</tr>
+<tr>
+<td>環境変数</td>
+<td>APIキーなどをサーバに渡す場合に、「名前=値」の形式で1行に1組ずつ入力します。例：<code>API_KEY=YOUR_API_KEY</code></td>
+</tr>
+<tr>
+<td>作業ディレクトリ</td>
+<td>サーバを起動するフォルダです。省略できます。コマンドを相対パスで指定する場合は、基準となるフォルダを入力します。</td>
+</tr>
+</tbody>
+</table>
+<p>MCPサーバの説明書に下記のような設定例がある場合は、<code>command</code>を「コマンド」に、<code>args</code>の各要素を「引数」の各行に、<code>env</code>を「環境変数」に入力します。</p>
+<pre><code class="lang-json">{
+  <span class="hljs-string">&quot;command&quot;</span>: <span class="hljs-string">&quot;npx&quot;</span>,
+  <span class="hljs-string">&quot;args&quot;</span>: [<span class="hljs-string">&quot;-y&quot;</span>, <span class="hljs-string">&quot;example-mcp-server&quot;</span>],
+  <span class="hljs-string">&quot;env&quot;</span>: { <span class="hljs-string">&quot;API_KEY&quot;</span>: <span class="hljs-string">&quot;YOUR_API_KEY&quot;</span> }
+}
+</code></pre>
+<h3 id="接続できない場合">接続できない場合</h3>
+<ul>
+<li>「サーバを起動できません」と表示される場合は、コマンド、引数、作業ディレクトリを確認してください。コマンド名だけで起動できない場合は、実行ファイルのフルパスを入力してください。</li>
+<li>「サーバとの接続が切れました」と表示される場合は、サーバ一覧で一度無効にしてから有効にすると再接続します。</li>
+</ul>
+<h2 id="okfのフォルダを使う">OKFのフォルダを使う</h2>
+<p>エージェントモードのクエリバーにOpen Knowledge Format（OKF）のフォルダをドロップして質問すると、AIエージェントがフォルダ内の目次と本文を調べ、その内容を根拠に回答します。<br>
+フォルダのルートにある<code>index.md</code>の先頭に<code>okf_version</code>が記載されている場合に、OKFのフォルダとして扱われます。<br>
+エージェントへの指示は、設定画面の「エージェント」項目にある「OKF プロンプト」で変更できます。</p>
+<h2 id="処理の内容を確認する">処理の内容を確認する</h2>
+<p>エージェントが行った処理は「6 件の処理」のように1行にまとめて表示されます。クリックすると、処理の内容を確認できます。</p>
 <h4 id="次のページへ ＞"><a href="DocumentFile.html">次のページへ ＞</a></h4>
 <h4 id="一覧に戻る"><a href="UseAI.html">一覧に戻る</a></h4>
 
@@ -984,7 +1067,7 @@ Azure、OpenRouter、Gemma4以外のローカルLLMでは使用できません�
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"<img src='img_icons/robot.png'>AIエージェント","level":"3.1.2","depth":2,"next":{"title":"<img src='img_icons/forum.png'>文書ファイルについて質問する","level":"3.1.3","depth":2,"path":"DocumentFile.md","ref":"DocumentFile.md","articles":[]},"previous":{"title":"<img src='img_icons/forum.png'>AIに質問する","level":"3.1.1","depth":2,"path":"AskToAI.md","ref":"AskToAI.md","articles":[]},"dir":"ltr"},"config":{"plugins":["back-to-top-button","hide-published-with","custom-favicon"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"hide-published-with":{},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"favicon":"img/favicon.ico","back-to-top-button":{},"custom-favicon":{},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"ailia DX Insight","language":"ja","gitbook":"*"},"file":{"path":"AgentMode.md","mtime":"2026-10-07T01:43:08.698Z","type":"markdown"},"gitbook":{"version":"5.1.4","time":"2026-10-29T23:01:58.990Z"},"basePath":".","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"<img src='img_icons/robot.png'>AIエージェント","level":"3.1.2","depth":2,"next":{"title":"<img src='img_icons/forum.png'>文書ファイルについて質問する","level":"3.1.3","depth":2,"path":"DocumentFile.md","ref":"DocumentFile.md","articles":[]},"previous":{"title":"<img src='img_icons/forum.png'>AIに質問する","level":"3.1.1","depth":2,"path":"AskToAI.md","ref":"AskToAI.md","articles":[]},"dir":"ltr"},"config":{"plugins":["back-to-top-button","hide-published-with","custom-favicon"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"hide-published-with":{},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"favicon":"img/favicon.ico","back-to-top-button":{},"custom-favicon":{},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"ailia DX Insight","language":"ja","gitbook":"*"},"file":{"path":"AgentMode.md","mtime":"2026-12-23T06:38:22.711Z","type":"markdown"},"gitbook":{"version":"5.1.4","time":"2026-12-23T06:38:22.959Z"},"basePath":".","book":{"language":""}});
         });
     </script>
 </div>
