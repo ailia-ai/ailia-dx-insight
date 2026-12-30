@@ -123,7 +123,20 @@
             
         </li>
     
-        <li class="chapter " data-level="1.4" data-path="v1_5_1update.html">
+        <li class="chapter " data-level="1.4" data-path="v1_5_2update.html">
+            
+                <a href="v1_5_2update.html">
+            
+                    
+                    <img src='img_icons/newspaper.png'>v1.5.2リリースノート
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5" data-path="v1_5_1update.html">
             
                 <a href="v1_5_1update.html">
             
@@ -136,7 +149,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.5" data-path="v1_5update.html">
+        <li class="chapter " data-level="1.6" data-path="v1_5update.html">
             
                 <a href="v1_5update.html">
             
@@ -149,7 +162,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6" data-path="v1_4update.html">
+        <li class="chapter " data-level="1.7" data-path="v1_4update.html">
             
                 <a href="v1_4update.html">
             
@@ -162,7 +175,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.7" data-path="v1_3update.html">
+        <li class="chapter " data-level="1.8" data-path="v1_3update.html">
             
                 <a href="v1_3update.html">
             
@@ -175,7 +188,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.8" data-path="v1_2update.html">
+        <li class="chapter " data-level="1.9" data-path="v1_2update.html">
             
                 <a href="v1_2update.html">
             
@@ -188,7 +201,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.9" data-path="v1_1update.html">
+        <li class="chapter " data-level="1.10" data-path="v1_1update.html">
             
                 <a href="v1_1update.html">
             
@@ -903,8 +916,32 @@
 <img src="img/setup_03.jpg" alt="setup_03.jpg"><br></li>
 <li>左側の項目から「RAG」を選択します。<br>
 <img src="img/RAG_03.jpg" alt="RAG_03.jpg"><br></li>
-<li>リランク、TOPKについて設定することができます。</li>
+<li>Embedding、リランク、TOPKについて設定することができます。</li>
 </ol>
+<h3 id="embeddingモデルを切り替える">Embeddingモデルを切り替える</h3>
+<p>RAGの検索に使用するEmbeddingモデルを選択できます。ailia DX Insight 1.5.2以降では、EmbeddingGemma 300mを選択できます。<br>
+インデックスはモデルごとに作成されます。そのため、モデルを切り替えた後の最初の検索では、検索範囲のファイルのインデックスを作り直します。</p>
+<h3 id="リランクモデルを切り替える">リランクモデルを切り替える</h3>
+<p>リランクは、検索したチャンクを質問との関連度で並べ替える処理です。以下から選択できます。</p>
+<ul>
+<li>リランクを使用しない（高速）</li>
+<li>リランクを使用する（mmarco-mMiniLMv2、軽量）</li>
+<li>リランクを使用する（Qwen3-Reranker-0.6B、高精度）</li>
+</ul>
+<p>EmbeddingGemmaは長いチャンクを使用するため、リランクする場合はQwen3-Rerankerを使用します。</p>
+<h3 id="topkを設定する">TOPKを設定する</h3>
+<ul>
+<li>TOPK (リランク)：リランクに入力するチャンク数</li>
+<li>TOPK (LLM)：LLMに入力するチャンク数</li>
+</ul>
+<p>スライダーの横にある「デフォルトに戻す」ボタンで、初期値に戻すことができます。</p>
+<h2 id="検索結果を確認する">検索結果を確認する</h2>
+<p>検索結果をクリックすると、参照箇所を確認することができます。<br>
+ailia DX Insight 1.5.2以降では、MDファイルもアプリ内でプレビューでき、該当箇所がハイライトされます。</p>
+<h2 id="okfのフォルダを使う">OKFのフォルダを使う</h2>
+<p>Open Knowledge Format（OKF）は、人とAIエージェントの両方が読めるように、知識をMarkdownファイルで整理する形式です。<br>
+OKFのフォルダをクエリバーにドロップして質問すると、そのフォルダを検索範囲としてRAGで回答します。<br>
+エージェントモードでの使い方は<a href="AgentMode.html#okfのフォルダを使う">こちら</a>をご確認ください。</p>
 <p><br></p>
 <h4 id="次のページへ ＞"><a href="Embedding.html">次のページへ ＞</a></h4>
 
@@ -950,7 +987,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"<img src='img_icons/book_4_spark.png'>RAGによる回答精度の向上","level":"5.1.3","depth":2,"next":{"title":"<img src='img_icons/polyline.png'>エンベディングについて","level":"5.1.4","depth":2,"path":"Embedding.md","ref":"Embedding.md","articles":[]},"previous":{"title":"<img src='img_icons/settings.png'>プロキシの設定","level":"5.1.2","depth":2,"path":"Proxy.md","ref":"Proxy.md","articles":[]},"dir":"ltr"},"config":{"plugins":["back-to-top-button","hide-published-with","custom-favicon"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"hide-published-with":{},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"favicon":"img/favicon.ico","back-to-top-button":{},"custom-favicon":{},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"ailia DX Insight","language":"ja","gitbook":"*"},"file":{"path":"RAG.md","mtime":"2026-07-23T01:32:02.613Z","type":"markdown"},"gitbook":{"version":"5.1.4","time":"2026-10-29T23:01:58.990Z"},"basePath":".","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"<img src='img_icons/book_4_spark.png'>RAGによる回答精度の向上","level":"5.1.3","depth":2,"next":{"title":"<img src='img_icons/polyline.png'>エンベディングについて","level":"5.1.4","depth":2,"path":"Embedding.md","ref":"Embedding.md","articles":[]},"previous":{"title":"<img src='img_icons/settings.png'>プロキシの設定","level":"5.1.2","depth":2,"path":"Proxy.md","ref":"Proxy.md","articles":[]},"dir":"ltr"},"config":{"plugins":["back-to-top-button","hide-published-with","custom-favicon"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"hide-published-with":{},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"favicon":"img/favicon.ico","back-to-top-button":{},"custom-favicon":{},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"ailia DX Insight","language":"ja","gitbook":"*"},"file":{"path":"RAG.md","mtime":"2026-12-23T06:17:06.307Z","type":"markdown"},"gitbook":{"version":"5.1.4","time":"2026-12-23T06:38:22.959Z"},"basePath":".","book":{"language":""}});
         });
     </script>
 </div>

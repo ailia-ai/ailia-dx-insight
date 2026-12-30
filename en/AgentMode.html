@@ -123,7 +123,20 @@
             
         </li>
     
-        <li class="chapter " data-level="1.4" data-path="v1_5_1update.html">
+        <li class="chapter " data-level="1.4" data-path="v1_5_2update.html">
+            
+                <a href="v1_5_2update.html">
+            
+                    
+                    <img src='img_icons/newspaper.png'>v1.5.2 release note
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5" data-path="v1_5_1update.html">
             
                 <a href="v1_5_1update.html">
             
@@ -136,7 +149,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.5" data-path="v1_5update.html">
+        <li class="chapter " data-level="1.6" data-path="v1_5update.html">
             
                 <a href="v1_5update.html">
             
@@ -149,7 +162,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6" data-path="v1_4update.html">
+        <li class="chapter " data-level="1.7" data-path="v1_4update.html">
             
                 <a href="v1_4update.html">
             
@@ -162,7 +175,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.7" data-path="v1_3update.html">
+        <li class="chapter " data-level="1.8" data-path="v1_3update.html">
             
                 <a href="v1_3update.html">
             
@@ -175,7 +188,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.8" data-path="v1_2update.html">
+        <li class="chapter " data-level="1.9" data-path="v1_2update.html">
             
                 <a href="v1_2update.html">
             
@@ -188,7 +201,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.9" data-path="v1_1update.html">
+        <li class="chapter " data-level="1.10" data-path="v1_1update.html">
             
                 <a href="v1_1update.html">
             
@@ -939,6 +952,76 @@ It cannot be used with Azure, OpenRouter, or local LLMs other than Gemma4.<br></
 <li>To confirm each tool execution, select &quot;Show confirmation dialog for each execution&quot;.</li>
 <li>Click &quot;Save&quot;. The app connects to the server when you save it. You can enable or disable its tools from the edit screen after connecting.</li>
 </ol>
+<h2 id="launching-an-mcp-server-with-a-command">Launching an MCP Server with a Command</h2>
+<p>In ailia DX Insight 1.5.2 and later, you can connect to an MCP server on your PC by launching it with a command (stdio), in addition to connecting to a URL via Streamable HTTP. MCP servers distributed as commands can be used as they are.</p>
+<p>This example uses &quot;Filesystem&quot;, an MCP server that reads files in a folder you specify. To try it, you need <a href="https://nodejs.org/" target="_blank">Node.js</a> version 24 or later.</p>
+<ol>
+<li>Open the &quot;Agent&quot; section of the settings screen and click the add button in &quot;MCP servers&quot;.</li>
+<li>Set &quot;Connection type&quot; to &quot;Launch command (stdio)&quot;.</li>
+<li><p>Enter the following example:</p>
+<ul>
+<li>Server name: filesystem</li>
+<li>Command: <code>npx</code></li>
+<li><p>Arguments: Enter one per line. Replace the last line with the path of the folder you want to allow the server to read.</p>
+<pre><code>-y
+@modelcontextprotocol/server-filesystem
+--read-only
+C:\Users\username\Documents
+</code></pre></li>
+<li><p>Environment variables and working directory: Leave these blank for this example.</p>
+</li>
+</ul>
+</li>
+<li>To confirm each tool execution, select &quot;Confirm before each execution&quot;.</li>
+<li>Click &quot;Save&quot;. The app starts the server and connects to it, and the server list shows &quot;Connected&quot; with the number of tools.</li>
+<li>Change the mode in the query bar to &quot;Agent&quot; and ask a question such as &quot;Use the filesystem tools to list the files in C:\Users\username\Documents&quot;.</li>
+</ol>
+<p>An MCP server launched with a command runs as a program on your PC. Only add MCP servers from sources you trust.</p>
+<h3 id="fields">Fields</h3>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Command</td>
+<td>The executable that starts the MCP server. Do not include arguments. Examples: <code>npx</code>, <code>C:\mcp-server\.venv\Scripts\python.exe</code></td>
+</tr>
+<tr>
+<td>Arguments</td>
+<td>The arguments passed to the command. Enter one per line.</td>
+</tr>
+<tr>
+<td>Environment variables</td>
+<td>Values passed to the server, such as API keys. Enter one <code>NAME=VALUE</code> pair per line. Example: <code>API_KEY=YOUR_API_KEY</code></td>
+</tr>
+<tr>
+<td>Working directory</td>
+<td>The folder the server is started in. Optional. If the command is a relative path, enter its base folder.</td>
+</tr>
+</tbody>
+</table>
+<p>If the MCP server&apos;s documentation shows a configuration like the one below, enter <code>command</code> in &quot;Command&quot;, each element of <code>args</code> on its own line in &quot;Arguments&quot;, and <code>env</code> in &quot;Environment variables&quot;.</p>
+<pre><code class="lang-json">{
+  <span class="hljs-string">&quot;command&quot;</span>: <span class="hljs-string">&quot;npx&quot;</span>,
+  <span class="hljs-string">&quot;args&quot;</span>: [<span class="hljs-string">&quot;-y&quot;</span>, <span class="hljs-string">&quot;example-mcp-server&quot;</span>],
+  <span class="hljs-string">&quot;env&quot;</span>: { <span class="hljs-string">&quot;API_KEY&quot;</span>: <span class="hljs-string">&quot;YOUR_API_KEY&quot;</span> }
+}
+</code></pre>
+<h3 id="if-the-server-does-not-connect">If the Server Does Not Connect</h3>
+<ul>
+<li>If &quot;Cannot start the server&quot; is displayed, check the command, arguments, and working directory. If the command name alone does not work, enter the full path of the executable.</li>
+<li>If &quot;Disconnected from the server&quot; is displayed, disable the server in the server list and enable it again to reconnect.</li>
+</ul>
+<h2 id="using-an-okf-folder">Using an OKF Folder</h2>
+<p>Drop an Open Knowledge Format (OKF) folder onto the query bar in Agent Mode and ask a question. The AI agent looks through the indexes and pages in the folder and bases its answer on their contents.<br>
+A folder is treated as OKF when the <code>index.md</code> at its root has <code>okf_version</code> in its front matter.<br>
+You can change the instructions given to the agent in &quot;OKF Prompt&quot; in the &quot;Agent&quot; section of the settings screen.</p>
+<h2 id="checking-what-the-agent-did">Checking What the Agent Did</h2>
+<p>The agent&apos;s work is summarized on one line, such as &quot;6 steps&quot;. Click it to see the details.</p>
 <h4 id="next ＞"><a href="DocumentFile.html">Next ＞</a></h4>
 <h4 id="back-to-index"><a href="UseAI.html">Back to Index</a></h4>
 
@@ -984,7 +1067,7 @@ It cannot be used with Azure, OpenRouter, or local LLMs other than Gemma4.<br></
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"<img src='img_icons/robot.png'>Using the AI Agent","level":"3.1.2","depth":2,"next":{"title":"<img src='img_icons/forum.png'>Ask Questions About Document Files","level":"3.1.3","depth":2,"path":"DocumentFile.md","ref":"DocumentFile.md","articles":[]},"previous":{"title":"<img src='img_icons/forum.png'>Ask AI Questions","level":"3.1.1","depth":2,"path":"AskToAI.md","ref":"AskToAI.md","articles":[]},"dir":"ltr"},"config":{"plugins":["back-to-top-button","hide-published-with","custom-favicon"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"hide-published-with":{},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"favicon":"img/favicon.ico","back-to-top-button":{},"custom-favicon":{},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"ailia DX Insight","language":"en","gitbook":"*"},"file":{"path":"AgentMode.md","mtime":"2026-10-07T01:43:08.679Z","type":"markdown"},"gitbook":{"version":"5.1.4","time":"2026-10-29T23:01:16.290Z"},"basePath":".","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"<img src='img_icons/robot.png'>Using the AI Agent","level":"3.1.2","depth":2,"next":{"title":"<img src='img_icons/forum.png'>Ask Questions About Document Files","level":"3.1.3","depth":2,"path":"DocumentFile.md","ref":"DocumentFile.md","articles":[]},"previous":{"title":"<img src='img_icons/forum.png'>Ask AI Questions","level":"3.1.1","depth":2,"path":"AskToAI.md","ref":"AskToAI.md","articles":[]},"dir":"ltr"},"config":{"plugins":["back-to-top-button","hide-published-with","custom-favicon"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"hide-published-with":{},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"favicon":"img/favicon.ico","back-to-top-button":{},"custom-favicon":{},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"ailia DX Insight","language":"en","gitbook":"*"},"file":{"path":"AgentMode.md","mtime":"2026-12-23T06:38:22.711Z","type":"markdown"},"gitbook":{"version":"5.1.4","time":"2026-12-23T06:38:27.001Z"},"basePath":".","book":{"language":""}});
         });
     </script>
 </div>

@@ -123,7 +123,20 @@
             
         </li>
     
-        <li class="chapter " data-level="1.4" data-path="v1_5_1update.html">
+        <li class="chapter " data-level="1.4" data-path="v1_5_2update.html">
+            
+                <a href="v1_5_2update.html">
+            
+                    
+                    <img src='img_icons/newspaper.png'>v1.5.2リリースノート
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5" data-path="v1_5_1update.html">
             
                 <a href="v1_5_1update.html">
             
@@ -136,7 +149,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.5" data-path="v1_5update.html">
+        <li class="chapter " data-level="1.6" data-path="v1_5update.html">
             
                 <a href="v1_5update.html">
             
@@ -149,7 +162,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6" data-path="v1_4update.html">
+        <li class="chapter " data-level="1.7" data-path="v1_4update.html">
             
                 <a href="v1_4update.html">
             
@@ -162,7 +175,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.7" data-path="v1_3update.html">
+        <li class="chapter " data-level="1.8" data-path="v1_3update.html">
             
                 <a href="v1_3update.html">
             
@@ -175,7 +188,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.8" data-path="v1_2update.html">
+        <li class="chapter " data-level="1.9" data-path="v1_2update.html">
             
                 <a href="v1_2update.html">
             
@@ -188,7 +201,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.9" data-path="v1_1update.html">
+        <li class="chapter " data-level="1.10" data-path="v1_1update.html">
             
                 <a href="v1_1update.html">
             
@@ -959,6 +972,21 @@ DOCの場合、RAGによる情報検索をを行わず、ドキュメント全�
 <img src="img/UseAI_08_15.png" alt="useai_08_15.png"><br></p>
 </li>
 </ol>
+<h2 id="csvの質問を連続で実行する">CSVの質問を連続で実行する</h2>
+<p>CSVファイルに書いた質問を順に実行し、回答をCSVファイルに書き出すことができます。テストデータを使った回答精度の確認に便利です。RAGとエージェントモードで使用できます。</p>
+<ol>
+<li>質問を書いたCSVファイルを用意します。1列目に質問を入力し、UTF-8で保存してください。1行目の1列目を「質問」または「question」にすると、見出し行として扱われます。<br></li>
+<li>RAGの場合は、質問の対象にするファイルやフォルダを指定します。エージェントモードの場合は、対象のフォルダをクエリバーにドロップします。<br></li>
+<li>クエリバーを右クリックし、「CSVの質問を連続で実行...」を選択して、CSVファイルを選択します。<br></li>
+<li>質問が1問ずつ実行され、質問のCSVと同じフォルダに回答のCSVが作成されます。<br></li>
+</ol>
+<p>回答のCSVには、元の列の後ろに以下の列が追加されます。</p>
+<ul>
+<li><code>answer</code>：回答</li>
+<li><code>references</code>：参照したファイル</li>
+<li><code>elapsed_sec</code>：所要時間（秒）</li>
+</ul>
+<p>各質問は、前の質問の内容を引き継がずに独立して実行されます。途中で停止した場合も、それまでの回答はCSVに残ります。</p>
 <h2 id="rag">RAG</h2>
 <p>ailia DX Insightは回答を生成する際、Retrieval-Augmented Generation（RAG）を使用することで出力結果の根拠を明確にし、事実に基づかない情報の生成を抑制しています。<br>
 RAGに関して、詳しくは<a href="RAG.html">こちら</a>をご参照ください。</p>
@@ -1008,7 +1036,7 @@ RAGに関して、詳しくは<a href="RAG.html">こちら</a>をご参照くだ
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"<img src='img_icons/forum.png'>文書ファイルについて質問する","level":"3.1.3","depth":2,"next":{"title":"<img src='img_icons/photo_auto_merge.png'>画像ファイルについて質問する","level":"3.1.4","depth":2,"path":"AskAboutImage.md","ref":"AskAboutImage.md","articles":[]},"previous":{"title":"<img src='img_icons/robot.png'>AIエージェント","level":"3.1.2","depth":2,"path":"AgentMode.md","ref":"AgentMode.md","articles":[]},"dir":"ltr"},"config":{"plugins":["back-to-top-button","hide-published-with","custom-favicon"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"hide-published-with":{},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"favicon":"img/favicon.ico","back-to-top-button":{},"custom-favicon":{},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"ailia DX Insight","language":"ja","gitbook":"*"},"file":{"path":"DocumentFile.md","mtime":"2026-07-23T01:32:02.612Z","type":"markdown"},"gitbook":{"version":"5.1.4","time":"2026-10-29T23:01:58.990Z"},"basePath":".","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"<img src='img_icons/forum.png'>文書ファイルについて質問する","level":"3.1.3","depth":2,"next":{"title":"<img src='img_icons/photo_auto_merge.png'>画像ファイルについて質問する","level":"3.1.4","depth":2,"path":"AskAboutImage.md","ref":"AskAboutImage.md","articles":[]},"previous":{"title":"<img src='img_icons/robot.png'>AIエージェント","level":"3.1.2","depth":2,"path":"AgentMode.md","ref":"AgentMode.md","articles":[]},"dir":"ltr"},"config":{"plugins":["back-to-top-button","hide-published-with","custom-favicon"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"hide-published-with":{},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"favicon":"img/favicon.ico","back-to-top-button":{},"custom-favicon":{},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"ailia DX Insight","language":"ja","gitbook":"*"},"file":{"path":"DocumentFile.md","mtime":"2026-12-23T06:16:51.347Z","type":"markdown"},"gitbook":{"version":"5.1.4","time":"2026-12-23T06:38:22.959Z"},"basePath":".","book":{"language":""}});
         });
     </script>
 </div>

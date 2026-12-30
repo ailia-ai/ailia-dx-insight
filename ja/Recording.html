@@ -123,7 +123,20 @@
             
         </li>
     
-        <li class="chapter " data-level="1.4" data-path="v1_5_1update.html">
+        <li class="chapter " data-level="1.4" data-path="v1_5_2update.html">
+            
+                <a href="v1_5_2update.html">
+            
+                    
+                    <img src='img_icons/newspaper.png'>v1.5.2リリースノート
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="1.5" data-path="v1_5_1update.html">
             
                 <a href="v1_5_1update.html">
             
@@ -136,7 +149,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.5" data-path="v1_5update.html">
+        <li class="chapter " data-level="1.6" data-path="v1_5update.html">
             
                 <a href="v1_5update.html">
             
@@ -149,7 +162,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.6" data-path="v1_4update.html">
+        <li class="chapter " data-level="1.7" data-path="v1_4update.html">
             
                 <a href="v1_4update.html">
             
@@ -162,7 +175,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.7" data-path="v1_3update.html">
+        <li class="chapter " data-level="1.8" data-path="v1_3update.html">
             
                 <a href="v1_3update.html">
             
@@ -175,7 +188,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.8" data-path="v1_2update.html">
+        <li class="chapter " data-level="1.9" data-path="v1_2update.html">
             
                 <a href="v1_2update.html">
             
@@ -188,7 +201,7 @@
             
         </li>
     
-        <li class="chapter " data-level="1.9" data-path="v1_1update.html">
+        <li class="chapter " data-level="1.10" data-path="v1_1update.html">
             
                 <a href="v1_1update.html">
             
@@ -925,6 +938,13 @@ macOSの場合、環境変数のPATHの通った場所、もしくは下記の�
 <p>AIが入力された音声を識別し、自動で話者を分離し、話者毎にアイコンを分けて画面内に表示されます。<br>
 ※話者分離はAIによって自動的に分離します。その為、内容によっては同じ話者が異なる話者と認識されることがあります。<br>
 <img src="img/recording_01.jpg" alt="recording"><br></p>
+<h3 id="ライブ変換と話者分離を設定する">ライブ変換と話者分離を設定する</h3>
+<p>設定画面の「議事録」項目で、「ライブ変換」と「話者分離」の有効・無効をそれぞれ切り替えることができます。<br>
+ailia DX Insight 1.5.2以降では、ライブ変換が有効の場合でも話者分離を使用できます。</p>
+<h2 id="npuで音声認識を実行する">NPUで音声認識を実行する</h2>
+<p>ailia DX Insight 1.5.2以降では、対応するQualcomm製SoCを搭載したArm版Windowsで、QNNによるNPU推論を使用できます。<br>
+設定画面の「バックエンド」項目にある「実行環境 (音声認識)」で、HTPを選択してください。<br>
+NPUで実行できる音声認識モデルは、Whisper Small、Whisper Medium、Whisper Large V3 Turboです。</p>
 <p><br></p>
 <h4 id="次のページへ ＞"><a href="GenerateVoice.html">次のページへ ＞</a></h4>
 <h4 id="一覧に戻る"><a href="UseAI.html">一覧に戻る</a></h4>
@@ -971,7 +991,7 @@ macOSの場合、環境変数のPATHの通った場所、もしくは下記の�
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"<img src='img_icons/record_voice_over.png'>議事録を取る","level":"3.1.11","depth":2,"next":{"title":"<img src='img_icons/record_voice_over.png'>音声合成","level":"3.1.12","depth":2,"path":"GenerateVoice.md","ref":"GenerateVoice.md","articles":[]},"previous":{"title":"<img src='img_icons/palette.png'>画像を編集する","level":"3.1.10","depth":2,"path":"EditImage.md","ref":"EditImage.md","articles":[]},"dir":"ltr"},"config":{"plugins":["back-to-top-button","hide-published-with","custom-favicon"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"hide-published-with":{},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"favicon":"img/favicon.ico","back-to-top-button":{},"custom-favicon":{},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"ailia DX Insight","language":"ja","gitbook":"*"},"file":{"path":"Recording.md","mtime":"2026-07-23T01:32:02.614Z","type":"markdown"},"gitbook":{"version":"5.1.4","time":"2026-10-29T23:01:58.990Z"},"basePath":".","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"<img src='img_icons/record_voice_over.png'>議事録を取る","level":"3.1.11","depth":2,"next":{"title":"<img src='img_icons/record_voice_over.png'>音声合成","level":"3.1.12","depth":2,"path":"GenerateVoice.md","ref":"GenerateVoice.md","articles":[]},"previous":{"title":"<img src='img_icons/palette.png'>画像を編集する","level":"3.1.10","depth":2,"path":"EditImage.md","ref":"EditImage.md","articles":[]},"dir":"ltr"},"config":{"plugins":["back-to-top-button","hide-published-with","custom-favicon"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"hide-published-with":{},"fontsettings":{"theme":"white","family":"sans","size":2},"highlight":{},"favicon":"img/favicon.ico","back-to-top-button":{},"custom-favicon":{},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{},"title":"ailia DX Insight","language":"ja","gitbook":"*"},"file":{"path":"Recording.md","mtime":"2026-12-23T06:35:25.155Z","type":"markdown"},"gitbook":{"version":"5.1.4","time":"2026-12-23T06:38:22.959Z"},"basePath":".","book":{"language":""}});
         });
     </script>
 </div>
